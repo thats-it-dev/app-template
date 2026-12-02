@@ -1,6 +1,7 @@
 import type { Page } from "@playwright/test";
 import { loadConfig } from "../vite/config.ts";
 import { expect, test } from "./csp.ts";
+import { checkKitInvariants } from "./invariants.ts";
 
 const KIT = "https://kit.thatsit.app/";
 const { title } = loadConfig();
@@ -48,10 +49,11 @@ for (const colorScheme of ["light", "dark"] as const) {
 		await expect(kit.locator("tk-header")).toBeVisible();
 		const expected = { body: await bodyLook(kit), btn: await btnLook(kit) };
 		await ctx.close();
-		await page.emulateMedia({ colorScheme });
+		await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
 		await page.goto("/");
 		await rendered(page);
 		expect({ body: await bodyLook(page), btn: await btnLook(page) }).toEqual(expected);
+		expect(await checkKitInvariants(page)).toEqual([]);
 	});
 }
 

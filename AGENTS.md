@@ -90,14 +90,17 @@ Generated content (words, lines, puzzles, schedules) and anything that follows t
   `--shadow-color`, `--code-bg`, `--ring` (focus), `--underline-color`; charts `--chart-1` to `--chart-4`
   (series only). Shape and type: `--radius`, `--font-body`, `--font-display`, `--font-mono`. There is no
   `--tk-*` colour token. Light and dark values come with the token; never pick a colour per theme.
-- UI patterns: https://kit.thatsit.app/ is the design system, every token, class, component, pattern and icon
-  with its code. `sharedStyles` already ships the standard patterns (`.form`, `.card`, `.rows > .row`, `.empty`,
-  `.notice`, `.kv`), styled `<details>`/`<summary>`, `input[type="range"|"checkbox"|"radio"]`, `.btn.danger`,
-  `.btn[aria-busy="true"]`, `.switch`, `.icon-btn`, `.status`, `.row-end`. Use `<tk-sheet>` (with `size="sm"|"md"|"lg"`)
-  for settings/dialogs, `<tk-confirm>` for destructive confirmations, `<tk-tabs>` for tab strips/panels,
-  `<tk-tailnet-only>` for off-tailnet screens, `<tk-progress>` for goal bars, `setTheme()`/`getTheme()`/`watchTheme()`
-  for theme switching, and kit icons (`SETTINGS_ICON`, `TRASH_ICON`, `PENCIL_ICON`, `PLUS_ICON`, `X_ICON`, …, or
-  `ICONS[name]`). Never hand-build `<dialog>`, paste raw SVGs, or re-declare a kit class or pattern in app CSS.
+- UI patterns: `~/.pi/agent/skills/thatsit-kit/SKILL.md` and https://kit.thatsit.app/ are the single source of truth.
+  `sharedStyles` already ships `.form`, `.card`, `.rows > .row`, `.empty`, `.notice`, `.kv`, `<details>`/`<summary>`,
+  `input[type="range"|"checkbox"|"radio"]`, `.btn.danger`, `.btn[aria-busy="true"]`, `.switch`, `.icon-btn`, `.status`,
+  `.row-end`. Never re-declare or collide with those classes (pick an app-prefixed class for custom widgets). Use
+  `<tk-sheet size="sm|md|lg">` for settings/dialogs, `<tk-confirm danger>` for destructive confirmations, `<tk-tabs>`
+  for tabs, `<tk-tailnet-only>` for off-tailnet screens, `<tk-progress @tk-goal-reached=${() => toast(...)}>` for goal
+  bars, `toast()` + `<tk-toasts>` for ALL transient alerts/action results (never inserted inline text),
+  `setTheme(pref, key?)`/`getTheme(key?)`/`watchTheme(key?)` with `"<app>:theme"`, and kit icons (`SETTINGS_ICON`,
+  `TRASH_ICON`, …, `ICONS[name]`). Omit `aside-badge` unless showing a real count (never `""` or `"•"`). Never put
+  `var(--bg)` text on `var(--primary)`, never shrink inputs/selects below `16px`, and never hand-build `<dialog>` or
+  paste raw SVGs. `npm run guardrails` and `e2e/app.spec.ts` (`checkKitInvariants`) enforce these automatically.
 - Accessibility: never convey state by colour alone, and never put `aria-live` on text that changes on
   every keystroke.
 
