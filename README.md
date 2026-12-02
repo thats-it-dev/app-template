@@ -23,7 +23,7 @@ GitHub template for small static PWAs on [thatsit.app](https://thatsit.app), bui
 
 - Import the kit and Lit only by URL (`https://kit.thatsit.app/kit.js`, `https://kit.thatsit.app/lit.js`), never `from "lit"`: a second Lit copy breaks styles.
 - No custom colors, fonts or radii. Use the kit tokens; AGENTS.md lists them, and `npm test` fails on a `var(--…)` the kit does not define (the check reads `.kit/kit.css`, which `kit-types` fetches). The one exception is the icon color in `app.config.json`.
-- The design system at https://kit.thatsit.app/ shows every token, class, component, pattern (settings dialog, form rows, switch, lists, cards, empty states, notices) and icon with its code. Copy from it before writing UI.
+- The design system at https://kit.thatsit.app/ shows every token, class, component (`tk-shell`, `tk-header`, `tk-sheet`, `tk-confirm`, `tk-tabs`, `tk-tailnet-only`, `tk-toasts`), built-in `sharedStyles` pattern (`.form`, `.card`, `.rows > .row`, `.empty`, `.notice`, `.kv`, `<details>`, `.btn.danger`, `.btn[aria-busy="true"]`), theme helpers (`setTheme`/`getTheme`/`watchTheme`), and icon with its code. Use them before writing custom CSS.
 - Charts: use the kit's chart components (`tk-stat`, `tk-sparkline`, `tk-timeseries`, `tk-bars`, `tk-heatmap`); see https://kit.thatsit.app/charts.
 
 ## Scripts

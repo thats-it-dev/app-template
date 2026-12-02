@@ -91,13 +91,13 @@ Generated content (words, lines, puzzles, schedules) and anything that follows t
   (series only). Shape and type: `--radius`, `--font-body`, `--font-display`, `--font-mono`. There is no
   `--tk-*` colour token. Light and dark values come with the token; never pick a colour per theme.
 - UI patterns: https://kit.thatsit.app/ is the design system, every token, class, component, pattern and icon
-  with its code. Before building a settings dialog, a form row, a switch, an icon button, a list with actions,
-  an empty state, a card or a notice, fetch that page and copy its pattern. A settings dialog or a confirm is
-  `tk-sheet` with the page's `.form` pattern inside (label left, control right); never a hand-built `<dialog>`.
-  The switch is `<button class="switch" role="switch" aria-checked aria-labelledby>`; an icon button is
-  `.icon-btn`; a goal bar is `tk-progress`; icons come from the kit (`SETTINGS_ICON`, `TRASH_ICON`,
-  `PENCIL_ICON`, `PLUS_ICON`, `X_ICON`, …, or `ICONS[name]`), never a pasted SVG. Never re-declare a kit class or
-  pattern in app CSS.
+  with its code. `sharedStyles` already ships the standard patterns (`.form`, `.card`, `.rows > .row`, `.empty`,
+  `.notice`, `.kv`), styled `<details>`/`<summary>`, `input[type="range"|"checkbox"|"radio"]`, `.btn.danger`,
+  `.btn[aria-busy="true"]`, `.switch`, `.icon-btn`, `.status`, `.row-end`. Use `<tk-sheet>` (with `size="sm"|"md"|"lg"`)
+  for settings/dialogs, `<tk-confirm>` for destructive confirmations, `<tk-tabs>` for tab strips/panels,
+  `<tk-tailnet-only>` for off-tailnet screens, `<tk-progress>` for goal bars, `setTheme()`/`getTheme()`/`watchTheme()`
+  for theme switching, and kit icons (`SETTINGS_ICON`, `TRASH_ICON`, `PENCIL_ICON`, `PLUS_ICON`, `X_ICON`, …, or
+  `ICONS[name]`). Never hand-build `<dialog>`, paste raw SVGs, or re-declare a kit class or pattern in app CSS.
 - Accessibility: never convey state by colour alone, and never put `aria-live` on text that changes on
   every keystroke.
 
